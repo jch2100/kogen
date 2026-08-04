@@ -1,0 +1,912 @@
+<title>Codex Vibe Coding 사전 준비 안내 · 코젠바이오텍</title>
+<style>
+  :root {
+    --bg: #F7F9F9;
+    --surface: #FFFFFF;
+    --surface-2: #EEF3F3;
+    --ink: #16262B;
+    --ink-2: #4A626C;
+    --ink-3: #71878F;
+    --line: #D8E2E3;
+    --line-strong: #BDCCCE;
+    --accent: #0B6E77;
+    --accent-deep: #064A51;
+    --accent-wash: #E2F0F0;
+    --warn: #8F5410;
+    --warn-wash: #FBF1DF;
+    --warn-line: #E8D3AE;
+    --ok: #1C7449;
+    --shadow: 0 1px 2px rgba(22, 38, 43, .05), 0 8px 24px -16px rgba(22, 38, 43, .28);
+
+    --sans: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo",
+            "Noto Sans KR", "Malgun Gothic", "맑은 고딕", system-ui, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, "SF Mono", "Cascadia Mono", "Consolas",
+            "D2Coding", "Noto Sans Mono", monospace;
+
+    --step: clamp(1rem, .6rem + .9vw, 1.5rem);
+    --maxw: 1120px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0D1618;
+      --surface: #142124;
+      --surface-2: #1B2C30;
+      --ink: #E7EFEF;
+      --ink-2: #9FB4B8;
+      --ink-3: #7C9297;
+      --line: #24393D;
+      --line-strong: #334C51;
+      --accent: #57C6CD;
+      --accent-deep: #A9E4E7;
+      --accent-wash: #102E31;
+      --warn: #E3AC64;
+      --warn-wash: #2E2418;
+      --warn-line: #4A3A22;
+      --ok: #63C293;
+      --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 10px 28px -18px rgba(0, 0, 0, .9);
+    }
+  }
+
+  :root[data-theme="light"] {
+    --bg: #F7F9F9;
+    --surface: #FFFFFF;
+    --surface-2: #EEF3F3;
+    --ink: #16262B;
+    --ink-2: #4A626C;
+    --ink-3: #71878F;
+    --line: #D8E2E3;
+    --line-strong: #BDCCCE;
+    --accent: #0B6E77;
+    --accent-deep: #064A51;
+    --accent-wash: #E2F0F0;
+    --warn: #8F5410;
+    --warn-wash: #FBF1DF;
+    --warn-line: #E8D3AE;
+    --ok: #1C7449;
+    --shadow: 0 1px 2px rgba(22, 38, 43, .05), 0 8px 24px -16px rgba(22, 38, 43, .28);
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #0D1618;
+    --surface: #142124;
+    --surface-2: #1B2C30;
+    --ink: #E7EFEF;
+    --ink-2: #9FB4B8;
+    --ink-3: #7C9297;
+    --line: #24393D;
+    --line-strong: #334C51;
+    --accent: #57C6CD;
+    --accent-deep: #A9E4E7;
+    --accent-wash: #102E31;
+    --warn: #E3AC64;
+    --warn-wash: #2E2418;
+    --warn-line: #4A3A22;
+    --ok: #63C293;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 10px 28px -18px rgba(0, 0, 0, .9);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 1rem;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+    word-break: keep-all;
+  }
+
+  a { color: var(--accent); text-underline-offset: .2em; text-decoration-thickness: 1px; }
+  a:hover { color: var(--accent-deep); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+
+  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 var(--step); }
+
+  /* ---------- masthead ---------- */
+
+  .masthead {
+    border-bottom: 1px solid var(--line);
+    background:
+      linear-gradient(to bottom, var(--surface), var(--bg));
+  }
+  .masthead .wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding-top: clamp(2.25rem, 5vw, 3.75rem);
+    padding-bottom: clamp(1.75rem, 4vw, 2.75rem);
+  }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: .72rem;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+  }
+  .eyebrow::before {
+    content: "";
+    width: 1.75rem;
+    height: 1px;
+    background: var(--accent);
+    flex: none;
+  }
+  h1 {
+    margin: 0;
+    font-size: clamp(1.85rem, 1.1rem + 2.6vw, 2.85rem);
+    line-height: 1.25;
+    letter-spacing: -.02em;
+    font-weight: 700;
+    text-wrap: balance;
+    max-width: 20ch;
+  }
+  .lede {
+    margin: 0;
+    max-width: 62ch;
+    color: var(--ink-2);
+    font-size: 1.0625rem;
+  }
+  .lede strong { color: var(--ink); font-weight: 600; }
+
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .fact { background: var(--surface); padding: .8rem 1rem; }
+  .fact dt {
+    font-family: var(--mono);
+    font-size: .68rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin: 0 0 .15rem;
+  }
+  .fact dd {
+    margin: 0;
+    font-size: .95rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.4;
+  }
+
+  /* ---------- layout ---------- */
+
+  .layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(2rem, 4vw, 3rem);
+    padding-top: clamp(2rem, 4vw, 3rem);
+    padding-bottom: 4rem;
+    align-items: start;
+  }
+  @media (min-width: 1024px) {
+    .layout { grid-template-columns: minmax(0, 1fr) 304px; }
+    .rail { position: sticky; top: 1.5rem; }
+  }
+
+  .steps { display: flex; flex-direction: column; gap: 1.5rem; min-width: 0; }
+
+  /* ---------- step card ---------- */
+
+  .step {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .step > header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: .5rem 1rem;
+    padding: 1.1rem clamp(1.1rem, 2.5vw, 1.75rem) .9rem;
+    border-bottom: 1px solid var(--line);
+    background: var(--surface-2);
+  }
+  .step-no {
+    font-family: var(--mono);
+    font-size: .72rem;
+    letter-spacing: .12em;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+    flex: none;
+    align-self: center;
+    padding: .12rem .45rem;
+    border: 1px solid var(--accent);
+    border-radius: 3px;
+  }
+  .step h2 {
+    margin: 0;
+    font-size: 1.2rem;
+    letter-spacing: -.01em;
+    font-weight: 700;
+    flex: 1 1 auto;
+    line-height: 1.45;
+  }
+  .meta {
+    font-family: var(--mono);
+    font-size: .7rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    flex: none;
+    align-self: center;
+  }
+  .body {
+    padding: 1.25rem clamp(1.1rem, 2.5vw, 1.75rem) 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    min-width: 0;
+  }
+  .body > p { margin: 0; max-width: 66ch; }
+  .body h3 {
+    margin: .35rem 0 0;
+    font-size: .95rem;
+    font-weight: 700;
+    letter-spacing: -.005em;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: .55rem;
+  }
+  .body h3::before {
+    content: "";
+    width: .3rem; height: .3rem;
+    background: var(--accent);
+    border-radius: 50%;
+    flex: none;
+  }
+
+  ol.walk, ul.plain {
+    margin: 0;
+    padding-left: 1.35rem;
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+    max-width: 66ch;
+  }
+  ol.walk li::marker { font-family: var(--mono); font-size: .85em; color: var(--ink-3); }
+  ul.plain li::marker { color: var(--line-strong); }
+
+  code {
+    font-family: var(--mono);
+    font-size: .875em;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    padding: .08em .34em;
+    word-break: break-all;
+  }
+
+  /* ---------- why box (Node.js rationale) ---------- */
+
+  .why {
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--accent);
+    background: var(--accent-wash);
+    border-radius: 4px;
+    padding: 1rem 1.15rem;
+    display: flex;
+    flex-direction: column;
+    gap: .7rem;
+  }
+  .why p { margin: 0; max-width: 62ch; }
+  .why .why-label {
+    font-family: var(--mono);
+    font-size: .68rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--accent-deep);
+  }
+  .roles {
+    display: grid;
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    overflow: hidden;
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 620px) { .roles { grid-template-columns: repeat(3, 1fr); } }
+  .role { background: var(--surface); padding: .8rem .95rem; }
+  .role b {
+    display: block;
+    font-family: var(--mono);
+    font-size: .92rem;
+    color: var(--accent);
+    margin-bottom: .1rem;
+  }
+  .role span { font-size: .88rem; color: var(--ink-2); line-height: 1.6; }
+
+  /* ---------- callouts ---------- */
+
+  .note {
+    border: 1px solid var(--warn-line);
+    background: var(--warn-wash);
+    border-radius: 4px;
+    padding: .85rem 1.05rem;
+    font-size: .93rem;
+    color: var(--ink);
+    display: flex;
+    gap: .7rem;
+    align-items: flex-start;
+  }
+  .note strong { color: var(--warn); }
+  .note .mark {
+    font-family: var(--mono);
+    font-size: .7rem;
+    letter-spacing: .1em;
+    color: var(--warn);
+    flex: none;
+    padding-top: .28rem;
+  }
+  .note p { margin: 0; }
+  .note p + p { margin-top: .4rem; }
+
+  /* ---------- code block ---------- */
+
+  .cmd {
+    border: 1px solid var(--line-strong);
+    border-radius: 4px;
+    background: var(--surface-2);
+    overflow: hidden;
+  }
+  .cmd-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: .4rem .5rem .4rem .9rem;
+    border-bottom: 1px solid var(--line);
+    background: var(--surface);
+  }
+  .cmd-head span {
+    font-family: var(--mono);
+    font-size: .68rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+  .copy {
+    font-family: var(--mono);
+    font-size: .7rem;
+    letter-spacing: .06em;
+    color: var(--accent);
+    background: transparent;
+    border: 1px solid var(--line-strong);
+    border-radius: 3px;
+    padding: .22rem .55rem;
+    cursor: pointer;
+    transition: background .15s ease, color .15s ease, border-color .15s ease;
+  }
+  .copy:hover { background: var(--accent-wash); border-color: var(--accent); }
+  .copy[data-done="1"] { color: var(--ok); border-color: var(--ok); }
+  .cmd pre {
+    margin: 0;
+    padding: .85rem .9rem;
+    overflow-x: auto;
+    font-family: var(--mono);
+    font-size: .875rem;
+    line-height: 1.85;
+    color: var(--ink);
+  }
+
+  /* ---------- file tree ---------- */
+
+  .tree {
+    border: 1px solid var(--line-strong);
+    border-radius: 4px;
+    background: var(--surface-2);
+    padding: 1rem 1.1rem;
+    overflow-x: auto;
+  }
+  .tree pre {
+    margin: 0;
+    font-family: var(--mono);
+    font-size: .875rem;
+    line-height: 1.95;
+    color: var(--ink);
+    white-space: pre;
+  }
+  .tree .dim { color: var(--ink-3); }
+  .tree .hl { color: var(--accent); font-weight: 600; }
+
+  /* ---------- link row ---------- */
+
+  .links { display: flex; flex-wrap: wrap; gap: .6rem; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .5rem .9rem;
+    border-radius: 4px;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    background: transparent;
+    text-decoration: none;
+    font-size: .92rem;
+    font-weight: 600;
+    transition: background .15s ease, color .15s ease;
+  }
+  .btn:hover { background: var(--accent); color: var(--surface); }
+  .btn.solid { background: var(--accent); color: var(--surface); }
+  .btn.solid:hover { background: var(--accent-deep); border-color: var(--accent-deep); color: var(--surface); }
+  .btn .arrow { font-family: var(--mono); font-size: .8em; }
+
+  .os {
+    display: grid;
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    overflow: hidden;
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 700px) { .os { grid-template-columns: 1fr 1fr; } }
+  .os > div {
+    background: var(--surface);
+    padding: 1rem 1.1rem;
+    display: flex;
+    flex-direction: column;
+    gap: .6rem;
+  }
+  .os h4 {
+    margin: 0;
+    font-family: var(--mono);
+    font-size: .72rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+  .os ol { margin: 0; padding-left: 1.2rem; display: flex; flex-direction: column; gap: .4rem; font-size: .93rem; }
+  .os ol li::marker { font-family: var(--mono); font-size: .85em; color: var(--ink-3); }
+
+  /* ---------- rail / checklist ---------- */
+
+  .rail {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .rail header {
+    padding: 1rem 1.1rem .85rem;
+    border-bottom: 1px solid var(--line);
+    background: var(--surface-2);
+  }
+  .rail h2 {
+    margin: 0 0 .55rem;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: -.005em;
+  }
+  .gauge {
+    height: 4px;
+    background: var(--line);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .gauge i {
+    display: block;
+    height: 100%;
+    width: 0%;
+    background: var(--accent);
+    border-radius: 99px;
+    transition: width .3s ease;
+  }
+  .count {
+    margin: .5rem 0 0;
+    font-family: var(--mono);
+    font-size: .72rem;
+    letter-spacing: .08em;
+    color: var(--ink-3);
+    font-variant-numeric: tabular-nums;
+  }
+  .rail ul { list-style: none; margin: 0; padding: .5rem .55rem .8rem; display: flex; flex-direction: column; gap: 1px; }
+  .rail li { margin: 0; }
+  .rail label {
+    display: flex;
+    gap: .65rem;
+    align-items: flex-start;
+    padding: .5rem .55rem;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: .89rem;
+    line-height: 1.55;
+    transition: background .12s ease;
+  }
+  .rail label:hover { background: var(--surface-2); }
+  .rail input { margin: .38rem 0 0; accent-color: var(--accent); flex: none; width: 15px; height: 15px; }
+  .rail input:checked + span { color: var(--ink-3); text-decoration: line-through; text-decoration-color: var(--line-strong); }
+  .rail .opt {
+    font-family: var(--mono);
+    font-size: .64rem;
+    letter-spacing: .1em;
+    color: var(--ink-3);
+    padding: .5rem .55rem 0;
+    border-top: 1px solid var(--line);
+    margin-top: .35rem;
+  }
+
+  /* ---------- closing ---------- */
+
+  .closer {
+    border-top: 1px solid var(--line);
+    background: var(--surface);
+  }
+  .closer .wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding-top: clamp(2rem, 4vw, 3rem);
+    padding-bottom: clamp(2rem, 4vw, 3rem);
+    max-width: 780px;
+  }
+  .closer h2 { margin: 0; font-size: 1.35rem; letter-spacing: -.015em; text-wrap: balance; }
+  .closer p { margin: 0; color: var(--ink-2); max-width: 62ch; }
+  .closer p strong { color: var(--ink); font-weight: 600; }
+  .sig {
+    margin-top: .5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+    font-family: var(--mono);
+    font-size: .74rem;
+    letter-spacing: .06em;
+    color: var(--ink-3);
+    line-height: 1.9;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+  }
+</style>
+
+<header class="masthead">
+  <div class="wrap">
+    <p class="eyebrow">코젠바이오텍 · 사전 준비 안내</p>
+    <h1>Codex Vibe Coding 과정<br>교육 전 준비사항</h1>
+    <p class="lede">
+      당일 실습이 바로 시작될 수 있도록, <strong>교육 전날까지</strong> 아래 네 가지를 준비해주세요.
+      프로그램 설치와 폴더 준비를 합쳐 <strong>25~30분</strong>이면 끝납니다.
+      수업 직전에 설치하다가 시간을 쓰지 않도록, 미리 한 번 실행까지 확인하는 것이 이 안내의 목적입니다.
+    </p>
+    <dl class="facts">
+      <div class="fact"><dt>일시</dt><dd>2026. 8. 10. (월)<br>10:00 – 17:00</dd></div>
+      <div class="fact"><dt>장소</dt><dd>코젠바이오텍<br>내부 교육장</dd></div>
+      <div class="fact"><dt>대상</dt><dd>교육 대상자 39명</dd></div>
+      <div class="fact"><dt>준비 소요</dt><dd>약 25~30분</dd></div>
+    </dl>
+  </div>
+</header>
+
+<div class="wrap layout">
+  <main class="steps">
+
+    <!-- STEP 01 -->
+    <section class="step">
+      <header>
+        <span class="step-no">01</span>
+        <h2>노트북 지참 &amp; 관리자 권한 확인</h2>
+        <span class="meta">약 2분</span>
+      </header>
+      <div class="body">
+        <p>본인 업무용 노트북(회사 지급 기준)을 지참해주세요. 실습은 각자 노트북에 설치된 프로그램으로 진행합니다.</p>
+        <p><strong>가장 먼저 확인할 것은 "내 노트북에 프로그램을 설치할 수 있는가"입니다.</strong> 사내 보안 정책상 설치가 막혀 있는 경우가 있어, 아래 단계를 진행하다 막히면 그때부터 IT 승인에 며칠이 걸릴 수 있습니다.</p>
+        <div class="note">
+          <span class="mark">확인</span>
+          <div>
+            <p>설치가 차단된다면 <strong>억지로 우회하지 마시고</strong>, IT 담당 부서에 아래 3개 프로그램의 설치 승인을 요청해주세요.</p>
+            <p><code>ChatGPT 데스크톱 앱 (OpenAI)</code> · <code>Node.js LTS</code> · <code>Obsidian</code></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 02 -->
+    <section class="step">
+      <header>
+        <span class="step-no">02</span>
+        <h2>ChatGPT 데스크톱 앱 설치 (Codex 포함)</h2>
+        <span class="meta">약 7분</span>
+      </header>
+      <div class="body">
+        <p>이 과정에서 쓰는 <strong>Codex는 이제 별도 앱이 아니라 ChatGPT 데스크톱 앱 안에 들어 있습니다.</strong> 2026년 7월 업데이트로 통합되어, 앱을 열면 왼쪽에 <code>Chat</code> · <code>Work</code> · <code>Codex</code> 탭이 함께 보입니다. 따로 "Codex 앱"을 찾을 필요가 없습니다.</p>
+
+        <h3>다운로드</h3>
+        <p>공식 다운로드 페이지에서 본인 운영체제에 맞는 파일을 받으시면 됩니다. Windows·Mac 모두 이 주소 하나로 해결됩니다.</p>
+        <div class="links">
+          <a class="btn solid" href="https://chatgpt.com/download" target="_blank" rel="noopener">공식 다운로드 페이지 <span class="arrow">↗</span></a>
+          <a class="btn" href="https://apps.microsoft.com/detail/9plm9xgg6vks" target="_blank" rel="noopener">Windows · Microsoft Store 직접 열기 <span class="arrow">↗</span></a>
+        </div>
+
+        <div class="os">
+          <div>
+            <h4>Windows</h4>
+            <ol>
+              <li><a href="https://chatgpt.com/download" target="_blank" rel="noopener">chatgpt.com/download</a> 접속 후 Windows용 다운로드를 누릅니다. Microsoft Store 앱이 함께 열립니다.</li>
+              <li>Store 화면에서 앱 이름이 <code>ChatGPT</code>, 게시자가 <code>OpenAI</code>인지 확인하고 <b>설치</b>를 누릅니다.</li>
+              <li>설치 후 앱을 실행하면 Codex 화면으로 바로 들어갑니다.</li>
+            </ol>
+          </div>
+          <div>
+            <h4>Mac</h4>
+            <ol>
+              <li><a href="https://chatgpt.com/download" target="_blank" rel="noopener">chatgpt.com/download</a> 접속 후 macOS용 <code>.dmg</code> 파일을 내려받습니다.</li>
+              <li>내려받은 파일을 열고 ChatGPT 아이콘을 <code>응용 프로그램</code> 폴더로 끌어다 놓습니다.</li>
+              <li>응용 프로그램에서 실행하고 <code>Codex</code> 탭이 보이는지 확인합니다.</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="note">
+          <span class="mark">주의</span>
+          <div>
+            <p><strong>ChatGPT Classic은 설치하지 마세요.</strong> 이름이 비슷하지만 Codex가 들어 있지 않은 구버전입니다. Store에서 검색하면 두 개가 같이 나오니, 반드시 <code>ChatGPT</code>(게시자 OpenAI)를 고르세요.</p>
+            <p><strong>비공식 다운로드 사이트를 쓰지 마세요.</strong> 검색하면 Uptodown·Softonic·FileCR 같은 곳이 위에 나오는데, 회사 노트북에 설치하기에 적절하지 않습니다. 위 두 링크만 사용해주세요.</p>
+          </div>
+        </div>
+
+        <h3>로그인</h3>
+        <p>설치 후 <strong>ChatGPT Business 계정</strong>으로 로그인해야 실습이 가능합니다. 계정을 아직 받지 못하셨다면 교육 담당자에게 미리 문의해주세요. 앱 설치보다 계정 발급이 더 오래 걸릴 수 있습니다.</p>
+
+        <h3>설치가 정말 안 될 때</h3>
+        <p>사내 정책으로 Store 설치가 막혀 있다면 대체 경로로 <strong>VS Code + Codex 확장</strong>을 사용할 수 있습니다. 이 경우 교육 전에 강사에게 알려주세요. IT 부서에서 일괄 배포를 원하시면 winget 패키지 <code>OpenAI.Codex</code>를 안내해주시면 됩니다(게시자가 OpenAI인지 확인 필요).</p>
+      </div>
+    </section>
+
+    <!-- STEP 03 -->
+    <section class="step">
+      <header>
+        <span class="step-no">03</span>
+        <h2>Node.js 설치 (LTS 버전)</h2>
+        <span class="meta">약 8분</span>
+      </header>
+      <div class="body">
+
+        <div class="why">
+          <p class="why-label">왜 설치하나요</p>
+          <p><strong>바이브 코딩은 "AI가 코드를 써주는 것"이 아니라 "써준 코드를 바로 돌려보고 고쳐달라고 하는 것"입니다.</strong> 그런데 코드를 써주는 일은 Codex가 하지만, 그 코드를 <strong>실제로 실행하는 일은 내 노트북이 합니다.</strong> Node.js가 그 실행 담당입니다.</p>
+          <p>Node.js가 없으면 Codex가 아무리 좋은 코드를 만들어줘도 <strong>“한번 실행해볼까요”에서 멈춥니다.</strong> 결과를 눈으로 못 보니 “여기 이렇게 바꿔줘”라고 이어서 요청할 수가 없고, 바이브 코딩의 핵심인 <strong>만들기 → 실행 → 수정 요청</strong> 반복이 돌아가지 않습니다.</p>
+          <p>Node.js를 설치하면 <code>npm</code>과 <code>npx</code>가 함께 깔립니다. 세 개를 따로 설치할 필요는 없고, 역할은 이렇게 나뉩니다.</p>
+          <div class="roles">
+            <div class="role"><b>node</b><span>AI가 만든 코드를 내 컴퓨터에서 실행시켜주는 엔진</span></div>
+            <div class="role"><b>npm</b><span>남이 만들어둔 부품(라이브러리)을 받아오는 도구</span></div>
+            <div class="role"><b>npx</b><span>설치 없이 예제를 한 번 바로 띄워보는 도구</span></div>
+          </div>
+          <p>M4 실습에서 공개 레포 예시를 실행할 때 <code>npx</code>를 바로 사용합니다. 이 하나 때문에 실습이 멈추는 일이 가장 많아, 미리 확인을 부탁드립니다.</p>
+        </div>
+
+        <h3>설치 방법</h3>
+        <ol class="walk">
+          <li><a href="https://nodejs.org/en/download/" target="_blank" rel="noopener">Node.js 공식 다운로드 페이지</a>를 엽니다.</li>
+          <li>여러 버전 중 <code>LTS</code>라고 표시된 항목을 선택합니다. <strong><code>Current</code>는 고르지 마세요.</strong></li>
+          <li>Windows는 <code>Windows Installer (.msi)</code>, Mac은 운영체제에 맞는 설치 파일(보통 <code>.pkg</code>)을 내려받습니다.</li>
+          <li>설치 파일을 실행하고, 약관에 동의한 뒤 <strong>설치 화면은 바꾸지 말고 기본값 그대로</strong> <code>Next</code>와 <code>Install</code>을 눌러 끝까지 진행합니다.</li>
+          <li>관리자 암호를 요구하거나 설치가 차단되면 우회하지 말고 IT 담당자 또는 강사에게 알려주세요.</li>
+        </ol>
+
+        <h3>설치가 끝났는지 확인하기</h3>
+        <p>설치가 끝나면 <strong>열려 있던 터미널을 모두 닫고 새로 엽니다.</strong> Windows는 <code>PowerShell</code> 또는 <code>Windows Terminal</code>, Mac은 <code>터미널(Terminal)</code>입니다. 아래 세 줄을 한 줄씩 입력하고 매번 Enter를 누르세요.</p>
+        <div class="cmd">
+          <div class="cmd-head">
+            <span>터미널에 한 줄씩 입력</span>
+            <button class="copy" type="button" data-copy="node -v&#10;npm -v&#10;npx --version">복사</button>
+          </div>
+          <pre>node -v
+npm -v
+npx --version</pre>
+        </div>
+        <p>세 명령 모두 <code>v22.x.x</code>처럼 버전 숫자를 보여주면 준비 완료입니다. 명령 앞의 <code>&gt;</code>나 <code>$</code>는 입력하지 않습니다. <strong>특정 버전 번호가 달라도 괜찮습니다.</strong> LTS로 설치되어 있고 명령이 실행되는지가 중요합니다.</p>
+
+        <div class="note">
+          <span class="mark">오류</span>
+          <div>
+            <p><code>node is not recognized</code> 또는 <code>command not found</code>가 나오면, <strong>터미널을 완전히 닫았다가 다시 열고</strong> 한 번 더 확인해주세요. 설치 직후에는 기존 터미널이 새 프로그램을 인식하지 못합니다.</p>
+            <p>그래도 실행되지 않으면 오류 화면을 캡처해 교육 담당자 또는 강사에게 보내주세요.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 04 -->
+    <section class="step">
+      <header>
+        <span class="step-no">04</span>
+        <h2>Obsidian 설치</h2>
+        <span class="meta">약 5분</span>
+      </header>
+      <div class="body">
+        <p>과정 마지막 실습(미니 지식위키 만들기)에서 사용합니다. 무료이며, 회원가입 없이 바로 쓸 수 있습니다.</p>
+        <div class="links">
+          <a class="btn solid" href="https://obsidian.md" target="_blank" rel="noopener">obsidian.md 다운로드 <span class="arrow">↗</span></a>
+        </div>
+        <p>설치 후 처음 실행하면 “폴더를 새 vault로 열기” 화면이 나올 수 있습니다. <strong>여기서는 그냥 닫아두셔도 됩니다.</strong> 아래 05단계에서 폴더를 만든 뒤 그 폴더를 열면 됩니다.</p>
+        <p>사내망 제한으로 설치가 어려운 분은 강사에게 미리 알려주세요. 당일 대체 진행 방법을 안내해드립니다.</p>
+      </div>
+    </section>
+
+    <!-- STEP 05 -->
+    <section class="step">
+      <header>
+        <span class="step-no">05</span>
+        <h2>실습용 폴더 하나 만들기</h2>
+        <span class="meta">약 5분</span>
+      </header>
+      <div class="body">
+        <p>당일 실습은 <strong>이 폴더 하나를 기준으로</strong> Codex와 Obsidian을 함께 사용합니다. 폴더를 찾느라 시간을 쓰지 않도록 미리 만들어와주세요. Obsidian에서 말하는 <code>vault</code>는 특별한 서비스가 아니라 <strong>그냥 내 컴퓨터의 폴더 하나</strong>입니다.</p>
+
+        <h3>만들 것</h3>
+        <p><code>문서/Documents</code> 안에 <code>knowledge</code> 폴더를 만들고, 그 안에 <strong>빈 Markdown 파일 7개</strong>를 넣어주세요. 그게 전부입니다.</p>
+
+        <div class="tree">
+<pre>Documents/
+└── <span class="hl">knowledge/</span>          <span class="dim">← 이 폴더를 Obsidian에서 vault로 엽니다</span>
+    ├── index.md
+    ├── AGENTS.md
+    ├── SOP-원본.md
+    ├── 공개논문-원본.md
+    ├── 개념-검체전처리.md
+    ├── 교안-실험데이터-QA.md
+    └── 소스-공개논문-요약.md</pre>
+        </div>
+
+        <p><strong>파일 내용은 전부 비어 있어도 됩니다.</strong> 이름 뒤에 <code>-원본</code>이 붙은 것은 자료 원본, 나머지는 그 원본을 읽고 정리할 노트입니다. 당일 실습에서 내용을 함께 채웁니다.</p>
+
+        <h3>만드는 순서</h3>
+        <ol class="walk">
+          <li>파일 탐색기(Mac은 Finder)에서 <code>문서/Documents</code>를 열고, 새 폴더를 만들어 이름을 <code>knowledge</code>로 지정합니다.</li>
+          <li>Obsidian을 실행하고 <code>Open folder as vault</code>(폴더를 vault로 열기)를 선택한 뒤, 방금 만든 <code>knowledge</code> 폴더를 고릅니다.</li>
+          <li>Obsidian 왼쪽 파일 목록에서 새 노트 7개를 위 이름 그대로 만듭니다. Obsidian으로 만들면 자동으로 <code>.md</code> 파일이 됩니다.</li>
+        </ol>
+
+        <div class="note">
+          <span class="mark">주의</span>
+          <div>
+            <p>회사 공유 드라이브 전체나 바탕화면 전체를 vault로 지정하지 마시고, <strong>이번 실습 전용 <code>knowledge</code> 폴더 하나만</strong> 사용해주세요.</p>
+            <p>사전 준비 단계에서는 <strong>회사 기밀자료나 개인정보를 넣지 말고 빈 파일만</strong> 만들어주세요.</p>
+            <p>파일 탐색기에서 직접 만드는 경우 <code>SOP-원본.md.txt</code>처럼 뒤에 <code>.txt</code>가 붙지 않았는지 확인하세요. Windows는 <b>보기 → 표시 → 파일 확장명</b>을 켜면 보입니다.</p>
+          </div>
+        </div>
+
+        <h3>선택 — index.md 첫 줄 채워두기</h3>
+        <p>미리 넣어두면 당일 노트 사이를 바로 이동할 수 있습니다. 당일에 작성하셔도 괜찮습니다.</p>
+        <div class="cmd">
+          <div class="cmd-head">
+            <span>index.md 에 붙여넣기</span>
+            <button class="copy" type="button" data-copy="# LLM Wiki&#10;&#10;## 원본 자료&#10;- [[SOP-원본]]&#10;- [[공개논문-원본]]&#10;&#10;## 정리 노트&#10;- [[개념-검체전처리]]&#10;- [[교안-실험데이터-QA]]&#10;- [[소스-공개논문-요약]]">복사</button>
+          </div>
+          <pre># LLM Wiki
+
+## 원본 자료
+- [[SOP-원본]]
+- [[공개논문-원본]]
+
+## 정리 노트
+- [[개념-검체전처리]]
+- [[교안-실험데이터-QA]]
+- [[소스-공개논문-요약]]</pre>
+        </div>
+        <p>폴더를 만들거나 vault로 여는 과정에서 막히면 파일을 임의의 다른 위치에 만들지 마시고, 폴더 구조가 보이는 화면을 캡처해 교육 담당자 또는 강사에게 미리 보내주세요.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <aside class="rail" aria-label="준비물 체크리스트">
+    <header>
+      <h2>준비물 체크리스트</h2>
+      <div class="gauge"><i id="bar"></i></div>
+      <p class="count" id="count">0 / 7 완료</p>
+    </header>
+    <ul id="list">
+      <li><label><input type="checkbox"><span>노트북 지참 · 관리자 권한 확인</span></label></li>
+      <li><label><input type="checkbox"><span>ChatGPT 데스크톱 앱 설치 (Codex 탭 확인)</span></label></li>
+      <li><label><input type="checkbox"><span>ChatGPT Business 계정 로그인</span></label></li>
+      <li><label><input type="checkbox"><span>Node.js LTS 설치</span></label></li>
+      <li><label><input type="checkbox"><span><code>node -v</code> · <code>npm -v</code> · <code>npx --version</code> 실행 확인</span></label></li>
+      <li><label><input type="checkbox"><span>Obsidian 설치</span></label></li>
+      <li><label><input type="checkbox"><span><code>knowledge</code> 폴더 + 파일 7개 생성 후 vault로 열기</span></label></li>
+    </ul>
+    <p class="opt">선택 항목</p>
+    <ul>
+      <li><label><input type="checkbox" data-optional="1"><span>실습에 써볼 “내 업무 또는 개인 프로젝트” 하나 생각해오기</span></label></li>
+    </ul>
+  </aside>
+</div>
+
+<footer class="closer">
+  <div class="wrap">
+    <p class="eyebrow">참고</p>
+    <h2>이 교육, 회사 업무만을 위한 게 아닙니다</h2>
+    <p>이날 배우는 것 — 프로젝트 폴더 구성, AI에게 일 시키는 요청법, 자료 조사, 지식노트 만들기 — 은 회사 업무에도 쓰지만 <strong>개인 프로젝트나 개인 공부에도 그대로 적용됩니다.</strong></p>
+    <p>사이드 프로젝트, 개인 자료 정리, 취미로 만드는 것 등 어디에 먼저 써보고 싶은지 미리 한 번 생각해오셔도 좋습니다. 당일 실습에서 “내 업무”를 회사 업무로만 한정하지 않으셔도 됩니다.</p>
+    <p class="sig">문의 · 교육 담당자 또는 강사<br>코젠바이오텍 Codex Vibe Coding 과정 · 2026. 8. 10.</p>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var boxes = Array.prototype.slice.call(
+      document.querySelectorAll('#list input[type="checkbox"]')
+    );
+    var bar = document.getElementById('bar');
+    var count = document.getElementById('count');
+    var all = Array.prototype.slice.call(document.querySelectorAll('input[type="checkbox"]'));
+
+    var store = null;
+    try { store = window.localStorage; } catch (e) { store = null; }
+    var KEY = 'kogen-codex-prep-v1';
+
+    function save() {
+      if (!store) return;
+      try { store.setItem(KEY, all.map(function (b) { return b.checked ? '1' : '0'; }).join('')); }
+      catch (e) { /* storage unavailable — in-memory only */ }
+    }
+
+    function restore() {
+      if (!store) return;
+      var raw;
+      try { raw = store.getItem(KEY); } catch (e) { return; }
+      if (!raw || raw.length !== all.length) return;
+      all.forEach(function (b, i) { b.checked = raw[i] === '1'; });
+    }
+
+    function render() {
+      var done = boxes.filter(function (b) { return b.checked; }).length;
+      bar.style.width = (done / boxes.length * 100) + '%';
+      count.textContent = done + ' / ' + boxes.length + ' 완료';
+      if (done === boxes.length) count.textContent += ' · 준비 끝!';
+    }
+
+    all.forEach(function (b) {
+      b.addEventListener('change', function () { save(); render(); });
+    });
+
+    restore();
+    render();
+
+    document.querySelectorAll('.copy').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var text = btn.getAttribute('data-copy') || '';
+        var done = function () {
+          btn.textContent = '복사됨';
+          btn.setAttribute('data-done', '1');
+          setTimeout(function () {
+            btn.textContent = '복사';
+            btn.removeAttribute('data-done');
+          }, 1600);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, function () { fallback(text, done); });
+        } else {
+          fallback(text, done);
+        }
+      });
+    });
+
+    function fallback(text, done) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); done(); } catch (e) { /* copy blocked */ }
+      document.body.removeChild(ta);
+    }
+  })();
+</script>
